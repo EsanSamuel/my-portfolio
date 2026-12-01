@@ -25,7 +25,7 @@ function ProjectArtwork({ id, name }: { id: string; name: string }) {
 
 function ProjectCard({ project, index }: { project: typeof projects[number]; index: number }) {
   return <article className={`home-project-card home-project-${project.id}`}>
-    <Link className="home-project-art-link" href={`/projects/${project.id}`} aria-label={`View ${project.name} project details`}><ProjectArtwork id={project.id} name={project.name} /><span className="art-open">View project ↗</span></Link>
+    <Link className="home-project-art-link" href={`/projects/${project.id}`} aria-label={`View ${project.name} project details`}><ProjectArtwork id={project.id} name={project.name} /><span className="art-open">View project</span></Link>
     <div className="home-project-info"><div className="home-project-meta"><span>0{index + 1}</span><span>{project.category.replace(" · ", "  /  ")}</span></div><Link href={`/projects/${project.id}`} className="home-project-title"><h3>{project.name}</h3><Arrow /></Link><p>{project.description}</p><div className="home-project-tags">{project.stack.slice(0,4).map(item=><span key={item}>{item}</span>)}</div></div>
   </article>;
 }
